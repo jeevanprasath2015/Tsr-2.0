@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Attendance — {{ class_name }}</h2>
+
+<div style="display:flex;gap:24px;align-items:flex-start;">
+  <div class="container-card" style="flex:1;min-width:300px">
+    <h3>Mark Today</h3>
+    {% if role == "teacher" %}
+    <form method="post" id="attendance-form">
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div style="display:flex;gap:8px;align-items:center;margin-bottom:6px">
+          <button type="button" class="btn secondary" onclick="checkAll(true)">Check All</button>
+          <button type="button" class="btn secondary" onclick="checkAll(false)">Uncheck All</button>
+          <span style="color:var(--muted);font-size:13px;margin-left:8px">Select students present today</span>
+        </div>
+        {% for s in info.get('students', []) %}
+        <label style="display:flex;align-items:center;gap:8px;padding:6px;border:1px solid #f1f1f1;border-radius:6px">
+          <input type="checkbox" name="present" value="{{ s }}"> <span>{{ s }}</span>
+        </label>
+        {% endfor %}
+      </div>
+      <div style="margin-top:12px">
+        <button class="btn" type="submit">Save Attendance</button>
+      </div>
+    </form>
+    {% else %}
+      <p>You do not have permission to mark attendance.</p>
+    {% endif %}
+  </div>
+
+  <div style="flex:1;min-width:300px">
+    <h3>Previous Records</h3>
+  {% if records %}
+  <div class="table-responsive">
+  <table style="width:100%;border-collapse:collapse">
+      <thead style="text-align:left;color:var(--muted);font-size:13px">
+        <tr><th style="padding:6px">Date</th><th style="padding:6px">Present</th><th style="padding:6px">Absent</th></tr>
+      </thead>
+      <tbody>
+        {% for r in records %}
+        <tr>
+          <td data-label="Date" style="padding:8px;border-top:1px solid #f1f1f1">{{ r.get('date','') }}</td>
+          <td data-label="Present" style="padding:8px;border-top:1px solid #f1f1f1">{{ (r.get('present') or []) | join(', ') }}</td>
+          <td data-label="Absent" style="padding:8px;border-top:1px solid #f1f1f1">{{ (r.get('absent') or []) | join(', ') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+  </table>
+  </div>
+    {% else %}
+      <p class="muted">No attendance records yet.</p>
+    {% endif %}
+  </div>
+</div>
+
+<script>
+function checkAll(v){
+  document.querySelectorAll('#attendance-form input[type=checkbox]').forEach(function(c){c.checked = v})
+}
+</script>
+{% endblock %}
+<style>
+/* Template-specific overrides */
+.muted{color:var(--muted)}
+.btn{margin-top:8px}
+</style>
+</style>

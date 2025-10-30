@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>School App</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+  <style>
+    :root{
+      --bg:#f5f7fb;
+      --card-bg:transparent; /* removed white card */
+      --accent:#2563eb;
+      --muted:#6b7280;
+      --max-width:900px;
+    }
+    html,body{height:100%;}
+    body{font-family:Inter, Arial, Helvetica, sans-serif;background:var(--bg);margin:0;padding:24px;display:flex;justify-content:center;}
+    .site{width:100%;max-width:var(--max-width);}
+    header{display:flex;align-items:center;justify-content:space-between;padding:8px 0;margin-bottom:8px}
+    .brand{font-weight:700;color:var(--accent);font-size:20px}
+    .container{background:var(--card-bg);padding:0;border-radius:6px;}
+    main{background:transparent;padding:18px}
+    .btn{background:var(--accent);color:white;padding:8px 12px;border-radius:6px;text-decoration:none;border:none;cursor:pointer}
+    .btn.secondary{background:#e5e7eb;color:#111}
+    .btn + .btn{margin-left:8px}
+    .logout{color:var(--muted);text-decoration:none;margin-left:12px}
+    /* global form helpers */
+    form{display:flex;flex-direction:column;gap:10px}
+    label{font-size:14px;color:var(--muted)}
+    input[type=text],input[type=password]{padding:10px;border:1px solid #e5e7eb;border-radius:6px}
+    .row{display:flex;gap:8px;align-items:center}
+    .spaced{margin-top:12px}
+  </style>
+</head>
+<body>
+  <div class="site">
+    {% with messages = get_flashed_messages() %}
+      {% if messages %}
+        <ul style="color:#333;">
+          {% for m in messages %}
+            <li>{{ m }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+    <main class="container">{% block content %}{% endblock %}</main>
+  </div>
+</body>
+</html>

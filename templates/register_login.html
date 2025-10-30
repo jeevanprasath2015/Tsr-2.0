@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Teacher Authorization Required</h2>
+<p class="subtitle">Please login with your teacher account to register a new class</p>
+
+<form method="post" class="auth-form">
+    <label>Username:</label>
+    <input type="text" name="username" required>
+    
+    <label>Password:</label>
+    <input type="password" name="password" required>
+    
+    <button type="submit" class="btn">Login to Continue</button>
+</form>
+
+<p class="help-text">Only teachers can register new classes.</p>
+
+<style>
+.auth-form {
+    display: flex;
+    flex-direction: column;
+    max-width: 400px;
+    margin: 20px 0;
+}
+.auth-form label {
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+.auth-form input {
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+.auth-form button {
+    margin-top: 20px;
+}
+.subtitle {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+.help-text {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 20px;
+}
+</style>
+{% endblock %}

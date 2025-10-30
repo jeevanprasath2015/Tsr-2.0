@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Register New Class</h2>
+<div class="auth-info">Authorized by: <strong>{{ authorizing_teacher }}</strong></div>
+<form method="post" id="register-form">
+  <label>Class Name:</label><input type="text" name="class_name" required>
+  <label>Assign Teacher:</label>
+  <select name="teacher_name" id="teacher-select" required>
+    <option value="">Select Teacher</option>
+    {% for username, info in users.items() %}
+      {% if info.get('role') == 'teacher' %}
+        <option value="{{ username }}" {% if username == authorizing_teacher %}selected{% endif %}>{{ username }}</option>
+      {% endif %}
+    {% endfor %}
+    <option value="__new__">+ Add New Teacher</option>
+  </select>
+
+  <div id="new-teacher-fields" style="display:none;margin-top:8px;padding:8px;border:1px dashed #ddd;border-radius:6px;">
+    <label>New Teacher Username:</label>
+    <input type="text" name="new_teacher_username" id="new_teacher_username" placeholder="username">
+    <label>New Teacher Password:</label>
+    <input type="password" name="new_teacher_password" id="new_teacher_password" placeholder="password">
+    <label>New Teacher Phone:</label>
+    <input type="text" name="new_teacher_phone" id="new_teacher_phone" placeholder="phone">
+    <div style="font-size:12px;color:var(--muted);margin-top:6px">If you add a new teacher here, the account will be created and assigned to this class.</div>
+  </div>
+  <label>Representative:</label><input type="text" name="representative">
+
+  <h3 style="margin-top:12px">Students</h3>
+  <div class="table-responsive">
+  <table id="students-table" style="width:100%;border-collapse:collapse">
+    <thead style="text-align:left;color:var(--muted);font-size:13px">
+      <tr><th style="padding:6px">Roll No</th><th style="padding:6px">Username</th><th style="padding:6px">Password</th><th style="padding:6px">Phone</th><th></th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td data-label="Roll No" style="padding:8px"><input type="text" name="student_roll" style="width:80px"></td>
+        <td data-label="Username" style="padding:8px"><input type="text" name="student_username"></td>
+        <td data-label="Password" style="padding:8px"><input type="password" name="student_password"></td>
+        <td data-label="Phone" style="padding:8px"><input type="text" name="student_phone"></td>
+        <td style="padding:8px"><button type="button" class="btn secondary" onclick="removeRow(this)">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <div style="margin-top:8px">
+    <button type="button" class="btn" onclick="addRow()">Add Student</button>
+  </div>
+
+  <div style="margin-top:12px">
+    <button class="btn" type="submit">Save Class</button>
+  </div>
+</form>
+
+<script>
+function addRow(){
+  const tbody = document.querySelector('#students-table tbody')
+  const tr = document.createElement('tr')
+  tr.innerHTML = '<td style="padding:8px"><input type="text" name="student_roll" style="width:80px"></td>'+
+                 '<td style="padding:8px"><input type="text" name="student_username"></td>'+
+                 '<td style="padding:8px"><input type="password" name="student_password"></td>'+
+                 '<td style="padding:8px"><input type="text" name="student_phone"></td>'+
+                 '<td style="padding:8px"><button type="button" class="btn secondary" onclick="removeRow(this)">Remove</button></td>'
+  tbody.appendChild(tr)
+}
+function removeRow(btn){
+  const tr = btn.closest('tr')
+  tr.parentNode.removeChild(tr)
+}
+
+// before submit, gather usernames into a hidden input 'students' for backward compatibility
+document.getElementById('register-form').addEventListener('submit', function(e){
+  // nothing special; server will read repeated fields
+})
+</script>
+
+<script>
+// toggle visibility of new-teacher fields when user selects add-new option
+(function(){
+  const sel = document.getElementById('teacher-select');
+  const newFields = document.getElementById('new-teacher-fields');
+  if (!sel || !newFields) return;
+  function toggle() {
+    if (sel.value === '__new__') {
+      newFields.style.display = 'block';
+      // make new fields required when visible
+      document.getElementById('new_teacher_username').required = true;
+    } else {
+      newFields.style.display = 'none';
+      document.getElementById('new_teacher_username').required = false;
+    }
+  }
+  sel.addEventListener('change', toggle);
+  // initial state
+  toggle();
+})();
+</script>
+{% endblock %}
+<style>
+form{display:flex;flex-direction:column;max-width:400px;}
+label{margin-top:10px;margin-bottom:5px;}
+select {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  margin-bottom: 10px;
+}
+.auth-info { 
+  background: #f8f8f8;
+  padding: 10px;
+  border-radius: 4px;
+  margin-bottom: 20px;
+  color: var(--muted);
+  font-size: 14px;
+}
+</style>

@@ -1,0 +1,25 @@
+{
+  "2025-10-15": "syed is mama payan \r\n",
+  "2025-10-14": "alagar is joined in this school and he becomes a play boy\r\n",
+  "Class 2": {
+    "2025-10-14": "hello"
+  },
+  "Class 1": {
+    "2025-10-27": "hello students",
+    "activities": {},
+    "assignments": [
+      {
+        "title": "HW1",
+        "note": "Do exercises",
+        "due": "2025-11-01"
+      },
+      {
+        "title": "HW2",
+        "note": "do exercise 2",
+        "due": "2025-10-27"
+      }
+    ],
+    "projects": [],
+    "reports": []
+  }
+}

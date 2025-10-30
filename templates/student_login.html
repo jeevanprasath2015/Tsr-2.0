@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Student Login</h2>
+<div class="row">
+  <form method="post" style="max-width:360px;width:100%">
+    <label>Username</label><input type="text" name="username">
+    <label>Password</label><input type="password" name="password">
+    <div class="row spaced">
+      <button class="btn">Login</button>
+      <a class="logout" href="{{ url_for('start') }}">Back</a>
+    </div>
+  </form>
+  <aside style="min-width:220px;padding-left:12px">
+    <div style="background:#fff;padding:12px;border-radius:8px">
+      <h4 style="margin:0 0 8px 0">Need an account?</h4>
+      <p style="margin:0 0 8px 0;font-size:14px;color:var(--muted)">Teachers register classes after logging in. If you're a student and can't login, contact your teacher.</p>
+      <a href="{{ url_for('teacher_login') }}" class="btn secondary">Teacher Login</a>
+    </div>
+  </aside>
+</div>
+{% endblock %}
+<style>
+/* per-template overrides kept minimal; global styles are in base.html */
+form{display:flex;flex-direction:column}
+label{margin-top:6px;margin-bottom:4px}
+</style>

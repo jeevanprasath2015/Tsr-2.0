@@ -1,0 +1,108 @@
+{
+  "alice": {
+    "password": "scrypt:32768:8:1$Hohfb1hyq1dCl7NX$5458d38b0ca493106e6539931d74fb6e4199f27458c7e5ae95eec215bb288e3dbb07e2afdfdab1898796371da8c4c8ce2bf6a42709fa008a815478fa588b525d",
+    "role": "student",
+    "phone": "9991112222",
+    "rollno": "1",
+    "class_name": "Class 1"
+  },
+  "jeeva": {
+    "password": "scrypt:32768:8:1$DXglxDFifEZDkLWP$94429a99e7859dd258ac519773690a0a52830e048e86d99f540bc6112b3a26b66eb1a1f9da6a157fb381f7cee1f2d09b7f233cad3c14d16e73acfe05141d9d5b",
+    "role": "teacher"
+  },
+  "mm": {
+    "password": "scrypt:32768:8:1$kRMTUBniuAC28pgR$fbab8a85de4783c2b7963b383cbcc2c03b80241ffe858d9f54d4ed1c8c0eca5ab7dcbd56eba6a5393677f8cf9178c34c375ea7c702dec0b92c83ac2d9dc291f5",
+    "role": "student",
+    "phone": "",
+    "rollno": "",
+    "class_name": "Class 1"
+  },
+  "smith": {
+    "password": "scrypt:32768:8:1$3GTlXZBDxOR0XVKT$16263636234f62af16709ce3fe8121cd7b8889e2bfc296c352be79ea0aaa4eb5ce2d1a8726dce6916e6f7c5d98a4c624a1fa8e1f275c476002f25b8dea34e9d9",
+    "role": "student"
+  },
+  "alagar": {
+    "password": "scrypt:32768:8:1$8RXzbmEMMm1z55Ny$2adcf4aef5ef552196ecd48bc458ba8506098846d08c1decf4e5c0cbd13af437319a45588f2a8986eaa0e171708ae5372289ca2b34a41c7ab35af98953de768b",
+    "role": "student",
+    "phone": "",
+    "rollno": "2",
+    "class_name": "Class 1"
+  },
+  "syed": {
+    "password": "scrypt:32768:8:1$zQkmkMz8XrMBgzLV$65b6625eadef30a2d6b568e024eb891a5e8aa997de1d5ee38fd410c39d75dee744643cea226b99dd60e6b259f92b69a9ef4ec6a3c93baeb31bb96119161715b1",
+    "role": "student",
+    "phone": "",
+    "rollno": "",
+    "class_name": "Class 1"
+  },
+  "siva": {
+    "password": "scrypt:32768:8:1$zQkmkMz8XrMBgzLV$65b6625eadef30a2d6b568e024eb891a5e8aa997de1d5ee38fd410c39d75dee744643cea226b99dd60e6b259f92b69a9ef4ec6a3c93baeb31bb96119161715b1",
+    "role": "student",
+    "phone": "",
+    "rollno": "",
+    "class_name": "Class 1"
+  },
+  "john": {
+    "password": "scrypt:32768:8:1$DXglxDFifEZDkLWP$94429a99e7859dd258ac519773690a0a52830e048e86d99f540bc6112b3a26b66eb1a1f9da6a157fb381f7cee1f2d09b7f233cad3c14d16e73acfe05141d9d5b",
+    "role": "teacher"
+  },
+  "tharun": {
+    "password": "scrypt:32768:8:1$wvje5uPiY4IB0XiZ$7ff265a384174e34b963a2278c46b09012e5a0e27f9251d281223145bcef9fc8f0696512a381134ceeedbc2ca876952c7036ccca2e2c518ba14caff31adbf720",
+    "role": "student",
+    "class_name": "Class 1",
+    "phone": "",
+    "rollno": ""
+  },
+  "sampath": {
+    "password": "scrypt:32768:8:1$jN6NCXTiFkrm0A99$cdc0819f557182a937756a974f2160c5e47597a9a5d79b49b378f00d1602f0278c4cb57ae920cf8d74e1a144cb2dca78ae21176af594ac4175eecdbfa7b36a80",
+    "role": "student",
+    "class_name": "Class 1",
+    "phone": "",
+    "rollno": ""
+  },
+  "riyaz": {
+    "password": "scrypt:32768:8:1$mtWliFW9IJ5x0iqM$345fb5e2c059c83c59ea22ce1a56d22397a36d44e9e2457ad06e4b2ac0db1d8bc36092e4cb4ec16950557144e8cb37ec52eed8a16115865df8283e3b72dc1da8",
+    "role": "student",
+    "class_name": "Class 1"
+  },
+  "stu1": {
+    "password": "scrypt:32768:8:1$L2fDLGMNkWXFEqoG$5595163e0040796db77394cc57e1aeabdf25fe107dd05ea15c9c2829eafcf0199e99912904f4456e996e205d8cccfba4ab3557b57e9349c8837e19cd16eb0329",
+    "role": "student",
+    "class_name": "Class 3",
+    "phone": "123",
+    "rollno": "10"
+  },
+  "stu2": {
+    "password": "scrypt:32768:8:1$1F0LhkX8TH6Bdt4s$8ed77cbeb5bacf4bf896cdd4fb4633349bb4a8cdcfe36993424046c0008cc3c6fedadf5460c6dcfbbe968dc298781ebb182e10572de3c36a7e13977eaadeabd4",
+    "role": "student",
+    "class_name": "Class 3",
+    "phone": "456",
+    "rollno": "11"
+  },
+  "surya": {
+    "password": "scrypt:32768:8:1$15nrOAvVbaqGjNKa$f00cf67663e6ef939a992990c3f104e47c1f7a31f5c66c2318056740a4f4c3b235c03a3112f435c8cee6c46901852e1bea5b406a768af402e9b4cf0e9519073a",
+    "role": "student",
+    "class_name": "class 4",
+    "phone": "8754281464",
+    "rollno": "1"
+  },
+  "Karthigai": {
+    "password": "scrypt:32768:8:1$Xulq4ZemfdToDFTs$24f0d24c73cdc30c985c6f4c0cf5a966463171e0d3685f64e0cb09926400617acf52f25bda411426fd1355d507f68dfad2dc074857f8927eb186dee4cd74d0c6",
+    "role": "teacher",
+    "phone": "0000000000"
+  },
+  "Abishek": {
+    "password": "scrypt:32768:8:1$WJtlpW5m8Jts94sF$f946fd557df9a7e2917db8e45346459d8ec9ad4aae878252affef79d01c8e530b486f4da12a74326d65cc94c25f25cc782fe914ceecdca1496ed5b63f4381260",
+    "role": "student",
+    "class_name": "B.TECH IT/2ND YEAR",
+    "phone": "0000000000",
+    "rollno": "1"
+  },
+  "Tharun Raj": {
+    "password": "scrypt:32768:8:1$tcvrNp5rp7CoWEve$14ad0d9aea00f4eb305ab8b37d52fff300f4599e7f7f917441eb56cd2d0666f84cc92a7de070760d610b71894d2aacdb523cdf5bdd3743912a5bd08f9adabe19",
+    "role": "student",
+    "class_name": "B.TECH IT/2ND YEAR",
+    "phone": "0000000000",
+    "rollno": "49"
+  }
+}
